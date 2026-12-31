@@ -100,6 +100,15 @@
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
 
+### Content Inputs *(include if feature shows clinic content)*
+
+<!--
+  Constitution Principle VII: never invent clinic facts, reviews, statistics or medical claims.
+  List what the owner has supplied and what will be a clearly marked placeholder.
+-->
+
+- **[Content item]**: [Supplied by owner / Placeholder to replace before launch]
+
 ## Success Criteria *(mandatory)*
 
 <!--

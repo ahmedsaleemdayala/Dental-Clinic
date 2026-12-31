@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Source: `.specify/memory/constitution.md`. Mark each gate PASS or FAIL with a short note.
+
+- [ ] **I. Static Frontend Only**: separate page URLs; no database, backend, API routes, Server Actions or login
+- [ ] **II. Type Safety and Modern Stack**: latest stable Next.js, App Router, strict TypeScript, Tailwind CSS only
+- [ ] **III. Reusable Components**: shared typed components; clinic details defined once; minimal `"use client"`
+- [ ] **IV. Mobile-First**: works from 320px up with no horizontal scrolling
+- [ ] **V. Accessibility and SEO**: WCAG 2.2 AA; unique metadata per page; sitemap and robots
+- [ ] **VI. Clean Medical Design**: light palette from shared theme tokens
+- [ ] **VII. Honest Content**: no invented reviews, statistics, credentials or medical claims (no exceptions)
+- [ ] **Deployment**: `npm run lint` and `npm run build` pass; deploys to Vercel; new dependencies justified
 
 ## Project Structure
 
@@ -56,39 +65,14 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── app/                 # App Router pages, layout, sitemap, robots
+│   └── [route]/page.tsx
+├── components/          # Shared, typed UI components
+├── data/                # Typed clinic details and page content
+└── lib/                 # Small helpers (only if needed)
 
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+public/                  # Images and static files
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

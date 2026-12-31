@@ -20,10 +20,11 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Pages**: `src/app/[route]/page.tsx`
+- **Components**: `src/components/`
+- **Content**: `src/data/`
+- **Static files**: `public/`
+- Adjust to match the structure in plan.md. Do not create backend, API or database tasks (Constitution Principle I)
 
 <!-- 
   ============================================================================
@@ -62,12 +63,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Define theme tokens (light palette, type, spacing) in src/app/globals.css
+- [ ] T005 [P] Create typed clinic details in src/data/clinic.ts
+- [ ] T006 [P] Create shared UI components in src/components/
+- [ ] T007 Create root layout with header, footer and skip link in src/app/layout.tsx
+- [ ] T008 [P] Configure default metadata, src/app/sitemap.ts and src/app/robots.ts
+- [ ] T009 [P] Create not-found page in src/app/not-found.tsx
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -83,17 +84,17 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Component test for [component] in tests/[name].test.tsx
+- [ ] T011 [P] [US1] Journey test for [user journey] in tests/[name].test.ts
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Add typed content in src/data/[content].ts
+- [ ] T013 [P] [US1] Create [Component] in src/components/[Component].tsx
+- [ ] T014 [US1] Build page in src/app/[route]/page.tsx (depends on T012, T013)
+- [ ] T015 [US1] Add unique title and description metadata for the page
+- [ ] T016 [US1] Check layout at mobile, tablet and desktop widths
+- [ ] T017 [US1] Check keyboard access, headings, contrast and alternative text
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -107,15 +108,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Component test for [component] in tests/[name].test.tsx
+- [ ] T019 [P] [US2] Journey test for [user journey] in tests/[name].test.ts
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Add typed content in src/data/[content].ts
+- [ ] T021 [P] [US2] Create [Component] in src/components/[Component].tsx
+- [ ] T022 [US2] Build page with metadata in src/app/[route]/page.tsx
+- [ ] T023 [US2] Check responsive layout and accessibility
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -129,14 +130,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Component test for [component] in tests/[name].test.tsx
+- [ ] T025 [P] [US3] Journey test for [user journey] in tests/[name].test.ts
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Add typed content in src/data/[content].ts
+- [ ] T027 [P] [US3] Create [Component] in src/components/[Component].tsx
+- [ ] T028 [US3] Build page with metadata in src/app/[route]/page.tsx
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -154,8 +155,11 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+- [ ] TXXX Accessibility and SEO review of every page
+- [ ] TXXX Content review: no invented reviews, statistics, credentials or medical claims
+- [ ] TXXX List remaining placeholders for the owner to replace before launch
 - [ ] TXXX Run quickstart.md validation
+- [ ] TXXX Run `npm run lint` and `npm run build`; both must pass without errors
 
 ---
 
@@ -179,9 +183,8 @@ Examples of foundational tasks (adjust based on your project):
 ### Within Each User Story
 
 - Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
-- Core implementation before integration
+- Content data and components before pages
+- Pages before responsive and accessibility checks
 - Story complete before moving to next priority
 
 ### Parallel Opportunities
@@ -190,7 +193,7 @@ Examples of foundational tasks (adjust based on your project):
 - All Foundational tasks marked [P] can run in parallel (within Phase 2)
 - Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
 - All tests for a user story marked [P] can run in parallel
-- Models within a story marked [P] can run in parallel
+- Content files and components within a story marked [P] can run in parallel
 - Different user stories can be worked on in parallel by different team members
 
 ---
@@ -199,12 +202,12 @@ Examples of foundational tasks (adjust based on your project):
 
 ```bash
 # Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+Task: "Component test for [component] in tests/[name].test.tsx"
+Task: "Journey test for [user journey] in tests/[name].test.ts"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch content and components for User Story 1 together:
+Task: "Add typed content in src/data/[content].ts"
+Task: "Create [Component] in src/components/[Component].tsx"
 ```
 
 ---
