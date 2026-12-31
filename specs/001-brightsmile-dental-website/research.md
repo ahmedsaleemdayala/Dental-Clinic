@@ -92,12 +92,11 @@ Next.js 16.5.3 and in a trial app created outside this project.
 
 ## 10. Contact details
 
-- **Decision**: Keep all contact details in `src/data/clinic.ts`. Only the WhatsApp number is real. Phone, email
-  and location appear as marked placeholder text and are not links.
-- **Rationale**: Placeholder links could reach a stranger. The WhatsApp number is public on the site by design,
-  so it is site content and not a secret. It is not repeated in the project documents.
-- **Alternatives considered**: An environment variable (hides nothing, because the number is in the page, and
-  adds a setup step).
+- **Decision**: Keep contact details in `src/data/clinic.ts`. Only the WhatsApp number is real, and it comes from
+  `NEXT_PUBLIC_WHATSAPP_NUMBER`. Phone, email and location appear as marked placeholder text and are not links.
+- **Rationale**: Placeholder links could reach a stranger. Visitors can see the number on the site by design, but
+  the repository is public, so the number stays out of the code. The build works without it.
+- **Alternatives considered**: The number in the data file (publishes it in the repository and its history).
 
 ## 11. Testing
 

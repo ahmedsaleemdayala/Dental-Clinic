@@ -14,6 +14,8 @@ npm install
 npm run dev
 ```
 
+To receive appointment requests, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
+
 Open http://localhost:3000.
 
 ## Check
@@ -37,7 +39,8 @@ Both must finish without errors.
 
 ## Deploy to Vercel
 
-Import the repository in Vercel and keep the default Next.js settings. `NEXT_PUBLIC_SITE_URL` is optional. It sets the
+Import the repository in Vercel and keep the default Next.js settings. Add `NEXT_PUBLIC_WHATSAPP_NUMBER` under
+Environment Variables before deploying, because its value is read during the build. `NEXT_PUBLIC_SITE_URL` is optional. It sets the
 address used in the sitemap and link previews, for example `https://www.example.com`.
 
 ## Photo sources
@@ -55,7 +58,7 @@ All photos are from Unsplash and used under the [Unsplash License](https://unspl
 
 | Item | Where | Now |
 |------|-------|-----|
-| WhatsApp number | `src/data/clinic.ts` | The site owner's number, visible to visitors |
+| WhatsApp number | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Not in the repository; visible to site visitors once set |
 | Phone, email and address | `src/data/clinic.ts` | Placeholders |
 | Clinic hours | `src/data/clinic.ts` | Samples; they also control which dates the form accepts |
 | Prices | `src/data/services.ts` | Samples in PKR |
@@ -66,4 +69,4 @@ All photos are from Unsplash and used under the [Unsplash License](https://unspl
 | Map and directions | `src/app/contact/page.tsx` | Placeholder |
 | Fictional clinic and sample notices | `src/app/`, `src/components/` | Remove only when the content is real |
 
-An empty `whatsappNumber` makes WhatsApp open without a recipient.
+An empty `NEXT_PUBLIC_WHATSAPP_NUMBER` makes WhatsApp open without a recipient.

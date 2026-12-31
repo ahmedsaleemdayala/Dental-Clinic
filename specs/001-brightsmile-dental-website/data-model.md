@@ -9,7 +9,7 @@ All content is typed, read-only data in `src/data/`. There is no database, and n
 | Field | Type | Rules |
 |-------|------|-------|
 | `name` | string | "BrightSmile Dental" |
-| `whatsappNumber` | string | International format, digits only; empty means no recipient |
+| `whatsappNumber` | string | From `NEXT_PUBLIC_WHATSAPP_NUMBER`; international format, digits only; empty means no recipient |
 | `phone`, `email`, `location` | `{ label: string; isPlaceholder: boolean }` | A placeholder is shown as marked text, never as a link |
 | `hours` | `Record<Weekday, DayHours \| null>` | `null` means closed; labelled as sample hours |
 

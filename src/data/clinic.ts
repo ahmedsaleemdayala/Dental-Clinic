@@ -22,7 +22,7 @@ export interface ContactDetail {
 
 export interface Clinic {
   name: string;
-  /** Country code and number, digits only. Leave empty to open WhatsApp without a recipient. */
+  /** Set by NEXT_PUBLIC_WHATSAPP_NUMBER. When empty, WhatsApp opens without a recipient. */
   whatsappNumber: string;
   phone: ContactDetail;
   email: ContactDetail;

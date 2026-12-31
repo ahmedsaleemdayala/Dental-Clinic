@@ -63,7 +63,7 @@ Both must finish without errors. The build output must list all 13 pages as stat
 
 ## Change clinic details
 
-Edit `src/data/clinic.ts`. An empty `whatsappNumber` makes WhatsApp open without a recipient.
+Set `NEXT_PUBLIC_WHATSAPP_NUMBER` in `.env.local`, and edit other details in `src/data/clinic.ts`. An empty number makes WhatsApp open without a recipient.
 
 ## Deploy
 
